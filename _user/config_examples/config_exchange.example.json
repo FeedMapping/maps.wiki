@@ -1,17 +1,16 @@
 {
     "$schema": "https://schema.freqtrade.io/schema.json",
     "dry_run": true,
-    "timeframe": "1m",
+    "fee": 0.003322,
     "max_open_trades": -1,
-    "stake_amount": 100000,
     "trading_mode": "spot",
     "stake_currency": "IDR",
-    "dry_run_wallet": 10000000,
+    "stake_amount": 1000000,
+    "dry_run_wallet": 3000000,
     "startup_candle_count" : 120,
     "fiat_display_currency": "IDR",
     "tradable_balance_ratio": 0.99,
     "reduce_df_footprint": false,
-    "informative-timeframe": "1h",
     "disable_dataframe_checks": false,
     "cancel_open_orders_on_exit": true,
     "process_only_new_candles" : false,
@@ -55,25 +54,28 @@
         "key": "your_exchange_key",
         "secret": "your_exchange_secret",
         "pair_whitelist": [
+            "BTC/IDR",
+            "ETH/IDR",
+            "USDT/IDR"
+        ],
+        "pair_reserved": [
             "ACTSOL/IDR",
             "ADA/IDR",
             "ADP/IDR",
             "ALIF/IDR",
             "APU/IDR",
             "ARB/IDR",
-            "ATA/IDR",
             "BAT/IDR",
             "BGB/IDR",
-            "BOTX/IDR",
-            "BTC/IDR",
+            "BNB/IDR",
             "CBG/IDR",
             "CEL/IDR",
             "CGPT/IDR",
             "CHILLGUY/IDR",
             "CHT/IDR",
             "DEGEN/IDR",
+            "DOT/IDR",
             "ENA/IDR",
-            "ETH/IDR",
             "FARTCOIN/IDR",
             "FET/IDR",
             "FIL/IDR",
@@ -127,13 +129,12 @@
             "WIF/IDR",
             "WLD/IDR",
             "WTEC/IDR",
-            "XRP/IDR",
-            "ZIL/IDR"
+            "XRP/IDR"
         ],
         "pair_blacklist": [
             ".*(_PREMIUM|BEAR|BULL|DOWN|HALF|HEDGE|UP|[1235][SL])/.*",
-            "(AFA|ALA|ALL|ALPHA|APL|ASR|ATM|AUD|ACM|AERGO|AVAX)/IDR",
-            "(BAR|BEL|BNB|BITTON|BOME|BRETT|BTCST|BRZ|BUSD)/IDR",
+            "(AFA|ALA|ALL|ALPHA|APL|ASR|ATA|ATM|AUD|ACM|AERGO|AVAX)/IDR",
+            "(BAR|BEL|BITTON|BOME|BOTX|BRETT|BTCST|BRZ|BUSD)/IDR",
             "(BCH|CAI|CAD|CHF|CHZ|CITY|COTI|CRV|CUSDT)/IDR",
             "(DASH|DAI|DEGO|DOGE|DOGEGOV|DOGS)/IDR",
             "(EUR)/IDR",
@@ -151,11 +152,11 @@
             "(RAMP|ROUSH|RVM|RUB)/IDR",
             "(SC|SGD|SKL|SOLVE|STV|SUSD|SUSHI)/IDR",
             "(TH|TON|TRA|TRY|TUSD)/IDR",
-            "(UAH|UCH|UFC|UNFI|UNMD|USD|USDC|USDT)/IDR",
+            "(UAH|UCH|UFC|UNFI|UNMD|USD|USDC)/IDR",
             "(VAI|VELODROME)/IDR",
             "(XVS)/IDR",
             "(YBO)/IDR",
-            "(ZAR)/IDR"
+            "(ZAR|ZIL)/IDR"
         ],
         "ccxt_config": {
             "timeframes": {
@@ -383,7 +384,7 @@
         "balance_dust_level": 0.01
     },
     "api_server": {
-        "enabled": true,
+        "enabled": false,
         "listen_ip_address": "0.0.0.0",
         "listen_port": 8080,
         "verbosity": "error",
@@ -423,9 +424,9 @@
     "dataformat_trades": "feather",
     "recursive_strategy_search": false,
     "db_url": "sqlite:///tradesv3.sqlite",
-    "strategy_path": "/home/runner/user_data/strategies",
+    "strategy_path": "user_data/strategies",
     "add_config_files": [
-        "/home/runner/user_data/config_examples/config_freqai.example.json",
-        "/home/runner/user_data/config_examples/config_hyperopt.example.json"
+        "config_examples/config_freqai.example.json",
+        "config_examples/config_hyperopt.example.json"
     ]
 }
